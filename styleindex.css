@@ -1,0 +1,551 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+  }
+  
+  body {
+    background: #f5f7fb;
+    color: #003a8c;
+  }
+  
+  .container {
+    width: 1200px;
+    max-width: 90%;
+    margin: auto;
+  }
+  
+  /* ================== TOP BAR ================== */
+.topbar {
+    background: #002c91; /* Màu xanh đậm hơn một chút so với ảnh cũ */
+    color: white;
+    padding: 8px 160px; /* Thêm padding ngang lớn hơn */
+    display: flex;
+    /* Đẩy nội dung ra hai bên */
+    justify-content: space-between; 
+    align-items: center;
+    font-size: 14px;
+}
+
+/* 2. Điều chỉnh `.topbar-left` (Thông báo) */
+.topbar-left {
+    /* Đảm bảo chữ "Miễn phí vận chuyển..." nằm sát bên trái */
+    margin-right: auto;
+}
+
+/* 3. Điều chỉnh `.topbar-right` (Liên kết và Icon) */
+.topbar-right {
+    display: flex;
+    align-items: center;
+}
+
+.topbar-right a {
+    color: white;
+    margin-right: 25px; /* Khoảng cách giữa các liên kết */
+    font-size: 14px;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+/* Điều chỉnh khoảng cách icon */
+.topbar-icons {
+    display: flex;
+    align-items: center;
+    gap: 12px; /* Khoảng cách giữa các icon */
+}
+
+/* Điều chỉnh màu icon và nút bấm (quan trọng để icon màu trắng) */
+.icon-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+}
+
+.icon-btn img {
+    /* Đảm bảo icon có màu trắng (giả sử icon là SVG hoặc Font Icon) */
+    width: 20px;
+    /* Nếu bạn dùng SVG, có thể dùng filter hoặc chỉnh màu SVG trực tiếp */
+    filter: brightness(0) invert(1); 
+}
+/* --- CSS Reset và Cài đặt Font cơ bản (Tùy chọn) --- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+}
+
+/* -------------------------------------------------- */
+
+/* 1. MAIN HEADER VÀ CONTAINER */
+.main-header {
+  /* Nền trắng, viền xanh nhạt giống như hình ảnh thứ 2 */
+    background-color: #ffffff; 
+    border-bottom: 1px solid #c8d3e6; /* Viền mỏng màu xanh/tím nhạt */
+    width: 100%;
+}
+
+.header-container {
+    display: flex;
+    /* Căn giữa toàn bộ nội dung trong container */
+    max-width: 1200px; 
+    margin: 0 auto; 
+    align-items: center; 
+    padding: 10px 0px; /* Thêm padding ngang */
+    height: 70px; /* Tăng chiều cao */
+}
+
+.header-icons {
+    display: none; 
+}
+
+/* 2. LOGO */
+.logo {
+  /* Đảm bảo logo nằm sát bên trái */
+  margin-right: 40px; /* Thêm khoảng cách giữa logo và menu */
+}
+
+.logo img {
+  /* Điều chỉnh kích thước logo cho phù hợp */
+  height: 50px;
+}
+
+/* 3. MAIN NAV (MENU CHÍNH) */
+.main-nav {
+  display: flex;
+  align-items: center;
+  /* BỎ margin-left: auto; để menu nằm sát logo */
+}
+
+.nav-item {
+  /* Thiết lập các mục menu chính */
+  position: relative;
+  padding: 0 16px; /* Khoảng cách giữa các mục */
+  cursor: pointer;
+  line-height: 40px; /* Căn giữa văn bản theo chiều dọc */
+  font-size: 15px;
+  font-weight: 500;
+  color: #003a8c; /* Màu chữ menu (xanh Vinamilk) */
+  transition: color 0.2s ease;
+  height: 100%; /* Đảm bảo khu vực click rộng */
+}
+
+.nav-item:hover {
+  color: #007bff; /* Màu xanh sáng hơn khi hover */
+}
+
+.arrow {
+  margin-left: 5px;
+  font-size: 12px;
+}
+
+/* 4. DROPDOWN MENU */
+.dropdown-menu {
+  position: absolute;
+  top: 100%; /* Đặt menu con ngay dưới menu cha */
+  left: 0; /* Menu con bắt đầu từ mép trái của menu cha */
+  /* Tạo kiểu cho hộp dropdown */
+  background-color: white;
+  box-shadow: 0px 6px 25px rgba(0, 0, 0, 0.08);
+  padding: 20px;
+  border-radius: 8px;
+  min-width: 550px; /* Đặt chiều rộng đủ lớn cho 3 cột */
+  z-index: 999;
+  /* Layout 3 cột */
+  display: flex; /* Quan trọng để hiển thị 3 cột */
+  gap: 30px;
+  /* Ẩn ban đầu */
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.3s, visibility 0.3s, transform 0.3s;
+  transform: translateY(10px); /* Hiệu ứng trượt xuống nhẹ */
+}
+
+.dropdown-col {
+  /* Mỗi cột chiếm 1/3 chiều rộng */
+  flex-basis: 33.33%;
+}
+
+.dropdown-col h4 {
+  font-size: 14px;
+  margin-bottom: 6px;
+  font-weight: bold;
+  color: #333; /* Màu chữ cho tiêu đề cột */
+}
+
+.dropdown-col a {
+  display: block;
+  text-decoration: none;
+  color: #003a8c; /* Màu chữ cho liên kết con */
+  margin-bottom: 4px;
+  font-size: 14px;
+  padding: 2px 0;
+}
+
+.dropdown-col a:hover {
+  color: #007bff;
+  text-decoration: underline;
+}
+
+/* 5. HIỆN DROPDOWN KHI HOVER */
+.nav-item.dropdown:hover .dropdown-menu {
+  visibility: visible;
+  opacity: 1;
+  transform: translateY(0); /* Đưa về vị trí ban đầu */
+}
+
+/* 6. ICONS */
+.header-icons {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  /* Đẩy icon ra xa menu (nếu cần) */
+  margin-left: auto;
+}
+
+/* Tùy chỉnh Icon Placeholder (Nếu có) */
+.header-icons i {
+  font-size: 20px;
+  color: #004a80;
+  cursor: pointer;
+}
+  
+  /* ================== SLIDER ================== */
+  .slider {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+  }
+  
+  .slides {
+    display: flex;
+    transition: 0.5s;
+  }
+  
+  .slide {
+    min-width: 100%;
+    display: none;
+  }
+  
+  .slide.active {
+    display: block;
+  }
+  
+  .slide img {
+    width: 100%;
+    display: block;
+  }
+  
+  .slide-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 30px; /* Kích thước icon */
+  font-weight: 300;
+  /* Làm cho nút có nền trong suốt */
+  background: rgba(255, 255, 255, 0.8); /* Màu trắng trong suốt mờ */
+  /* Loại bỏ border, chỉ có màu icon */
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  padding: 8px 12px; /* Giảm padding để nút nhỏ hơn */
+  border-radius: 4px; /* Bo góc nhẹ, không phải hình tròn */
+  color: #004a80; /* Màu chữ/icon xanh đậm */
+  z-index: 10;
+  /* Hiệu ứng mờ dần khi không tương tác (tùy chọn) */
+  opacity: 0.8;
+  transition: opacity 0.3s, background 0.3s;
+}
+
+.slide-btn:hover {
+  opacity: 1;
+  background: white;
+}
+
+.prev {
+  left: 20px; /* Khoảng cách từ mép trái (có thể tăng thêm) */
+}
+
+.next {
+  right: 20px; /* Khoảng cách từ mép phải (có thể tăng thêm) */
+}
+  
+  /* ================== AWARDS ================== */
+  .awards {
+    display: flex;
+    justify-content: space-around;
+    background: #003a8c;
+    color: white;
+    padding: 20px 0;
+    font-size: 12px;
+    text-align: center;
+  }
+  
+  /* ================== GALLERY ================== */
+  .gallery {
+    display: flex;
+    margin: 40px 0;
+    gap: 10px;
+  }
+  
+  .gallery img {
+    width: 100%;
+    border-radius: 8px;
+  }
+  
+  /* ================== INNOVATION ================== */
+  .innovation {
+    text-align: center;
+    padding: 50px 0;
+  }
+  
+  .innovation h2 {
+    font-size: 32px;
+  }
+  
+  .innovation p {
+    margin-top: 10px;
+    width: 600px;
+    max-width: 90%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  .btn {
+    margin-top: 20px;
+    padding: 10px 20px;
+    background: #003a8c;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 6px;
+    font-weight: bold;
+  }
+  
+  .innovation-img {
+    margin-top: 30px;
+    width: 100%;
+    border-radius: 10px;
+  }
+  
+  /* ================== NET ZERO ================== */
+  .netzero h2 {
+    text-align: center;
+    font-size: 32px;
+  }
+  
+  .netzero p {
+    text-align: center;
+    margin-top: 10px;
+  }
+  
+  .netzero-grid {
+    display: flex;
+    margin-top: 20px;
+    gap: 20px;
+  }
+  
+  .netzero-grid .item img {
+    width: 100%;
+    border-radius: 10px;
+  }
+  
+  /* ================== JOIN ================== */
+  .join {
+    background: #e7f0ff;
+    padding: 60px 0;
+  }
+  
+  .join-box {
+    background: white;
+    padding: 40px;
+    border-radius: 10px;
+  }
+  
+  .join-box h2 {
+    font-size: 32px;
+    margin-bottom: 20px;
+  }
+  
+  .join-box ul {
+    margin-bottom: 20px;
+  }
+  
+  .join-box li {
+    margin-bottom: 10px;
+  }
+  
+  .big-btn {
+    width: 200px;
+  }
+  
+  /* ================== FOOTER ================== */
+  .footer {
+    background: white;
+    padding-top: 50px;
+  }
+  
+  .footer-flex {
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 40px;
+  }
+  
+  .footer-flex h4 {
+    margin-bottom: 10px;
+  }
+  
+  .footer-flex a {
+    display: block;
+    text-decoration: none;
+    color: #003a8c;
+    margin-bottom: 6px;
+  }
+  
+  .footer-bottom {
+    text-align: center;
+    padding: 30px 0;
+  }
+  
+  .footer-bottom h1 {
+    font-size: 60px;
+  }
+  /* ============ FOOTER ============ */
+
+.vm-footer {
+    background: #ffffff;
+    padding-top: 50px;
+  }
+  
+  /* TOP SECTION */
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr;
+    gap: 30px;
+    padding-bottom: 40px;
+  }
+  
+  /* COMPANY INFO */
+  .footer-company h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+    color: #003a8c;
+  }
+  
+  .footer-company p {
+    font-size: 14px;
+    margin-bottom: 4px;
+  }
+  
+  .footer-social {
+    display: flex;
+    gap: 12px;
+    margin-top: 12px;
+  }
+  
+  .footer-social img {
+    width: 22px;
+    cursor: pointer;
+  }
+  
+  /* MENU COLS */
+  .footer-col h4 {
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #003a8c;
+  }
+  
+  .footer-col a {
+    display: block;
+    text-decoration: none;
+    color: #003a8c;
+    font-size: 14px;
+    margin-bottom: 6px;
+  }
+  
+  .footer-col a:hover {
+    text-decoration: underline;
+  }
+  
+  /* LANGUAGE + CERTIFICATION */
+  .footer-side {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  
+  .lang-btn {
+    padding: 8px 14px;
+    border: 1px solid #003a8c;
+    background: white;
+    color: #003a8c;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  
+  .cert-box img {
+    width: 120px;
+    margin-bottom: 10px;
+  }
+  
+  /* LEGAL TEXT */
+  .footer-legal {
+    font-size: 12px;
+    color: #555;
+    padding-bottom: 40px;
+  }
+  
+  /* BIG LOGO */
+  .footer-big-logo {
+    text-align: center;
+    padding: 40px 0;
+    color: #003a8c;
+  }
+  
+  .footer-big-logo h1 {
+    font-size: 80px;
+    font-weight: bold;
+  }
+  
+  .footer-big-logo span {
+    font-size: 26px;
+  }
+  /* ===== BIG FOOTER LOGO ===== */
+
+.footer-big-logo {
+    text-align: center;
+    padding: 60px 0 100px; /* giống Figma: nhiều khoảng trắng */
+    color: #004A99; /* màu xanh thương hiệu Vinamilk */
+  }
+  
+  .footer-big-logo .footer-logo {
+    font-size: 140px;        /* RẤT LỚN – giống ảnh */
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 20px;
+    letter-spacing: -2px;    /* giúp chữ nhìn đậm và chắc giống Figma */
+  }
+  
+  .footer-est-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 200px;              /* khoảng cách lớn như ảnh */
+  }
+  
+  .footer-est {
+    font-size: 42px;
+    font-weight: 700;
+    letter-spacing: 3px;
+  }
+  
+  .footer-year {
+    font-size: 48px;
+    font-weight: 800;
+  }
+  
